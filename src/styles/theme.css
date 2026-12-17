@@ -422,3 +422,136 @@
 .na-field:focus { border-color: var(--ring); box-shadow: 0 0 0 4px var(--na-focus-ring); outline: none; }
 .na-page-glow { background-image: radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--na-brand) 10%, transparent), transparent 30rem); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Premium motion: first-paint CSS so pages don't wait on JavaScript. */
+@keyframes na-rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes na-kenburns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.08) translate3d(-1.6%, -1.2%, 0); }
+}
+@keyframes na-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -22px, 0) scale(1.08); }
+}
+@keyframes na-drift-alt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-32px, 18px, 0) scale(0.94); }
+}
+@keyframes na-sheen {
+  from { transform: translateX(-140%) skewX(-16deg); }
+  to { transform: translateX(220%) skewX(-16deg); }
+}
+
+.na-rise,
+.na-enter {
+  animation: na-rise 0.72s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+}
+.na-d1 { animation-delay: 80ms; }
+.na-d2 { animation-delay: 160ms; }
+.na-d3 { animation-delay: 240ms; }
+.na-d4 { animation-delay: 340ms; }
+.na-d5 { animation-delay: 440ms; }
+
+.na-stagger > * {
+  animation: na-rise 0.7s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+}
+.na-stagger > *:nth-child(2) { animation-delay: 70ms; }
+.na-stagger > *:nth-child(3) { animation-delay: 140ms; }
+.na-stagger > *:nth-child(4) { animation-delay: 210ms; }
+.na-stagger > *:nth-child(5) { animation-delay: 280ms; }
+.na-stagger > *:nth-child(6) { animation-delay: 350ms; }
+.na-stagger > *:nth-child(n + 7) { animation-delay: 400ms; }
+
+.na-hero-media {
+  animation: na-kenburns 26s ease-in-out infinite alternate;
+  transform-origin: 62% 42%;
+  will-change: transform;
+}
+.na-orb {
+  position: absolute;
+  z-index: 12;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(8px);
+}
+.na-orb-a {
+  top: 18%;
+  right: 8%;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.38), transparent 68%);
+  animation: na-drift 9s ease-in-out infinite;
+}
+.na-orb-b {
+  bottom: 12%;
+  left: 6%;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(0, 138, 75, 0.45), transparent 70%);
+  animation: na-drift-alt 11s ease-in-out infinite;
+}
+
+.na-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 220ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 220ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), background-color 220ms ease;
+}
+.na-cta:hover { transform: translateY(-2px); }
+.na-cta:active { transform: translateY(0) scale(0.985); }
+.na-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -40%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%) skewX(-16deg);
+  pointer-events: none;
+}
+.na-cta:hover::after { animation: na-sheen 0.7s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); }
+
+.na-card-media { overflow: hidden; }
+.na-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.38) 48%, transparent 64%);
+  transform: translateX(-130%);
+  transition: transform 0.75s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  pointer-events: none;
+}
+.group:hover .na-card-media::after { transform: translateX(130%); }
+
+.na-nav-progress {
+  background: linear-gradient(90deg, transparent, #bbf7d0, #4ade80, #008a4b);
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.75);
+  animation: navigation-progress 0.95s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.na-auth-card {
+  animation: na-rise 0.6s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+  box-shadow: 0 24px 60px rgba(15, 72, 42, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .na-rise,
+  .na-enter,
+  .na-stagger > *,
+  .na-hero-media,
+  .na-orb,
+  .na-nav-progress,
+  .na-auth-card,
+  .na-cta,
+  .na-cta::after,
+  .na-card-media::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .na-cta:hover,
+  .na-cta:active { transform: none; }
+}

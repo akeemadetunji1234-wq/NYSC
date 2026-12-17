@@ -42,11 +42,11 @@ export function NavigationFeedback() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-1 overflow-hidden bg-emerald-100/70"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] overflow-hidden"
       role="status"
       aria-label="Loading page"
     >
-      <div className="h-full w-1/3 animate-[navigation-progress_1.1s_ease-in-out_infinite] rounded-full bg-[#008A4B]" />
+      <div className="na-nav-progress h-full w-2/5 rounded-full" />
     </div>
   );
 }

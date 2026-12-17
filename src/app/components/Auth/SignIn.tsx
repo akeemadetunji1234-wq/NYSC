@@ -72,10 +72,10 @@ export default function SignIn() {
         <AnimatePresence>{isLoading && <CorperSpinner />}</AnimatePresence>
 
         <motion.div
-          initial={false}
+          initial={{ opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0, x: isShaking ? [-10, 10, -10, 10, -5, 5, 0] : 0 }}
-          transition={{ duration: 0.4 }}
-          className="w-full max-w-md space-y-8 bg-card p-8 rounded-2xl shadow-sm border border-border"
+          transition={{ duration: isShaking ? 0.45 : 0.2 }}
+          className="na-auth-card w-full max-w-md space-y-8 bg-card p-8 rounded-2xl border border-border"
         >
           <div className="text-center">
             <div className="flex justify-center mb-4">

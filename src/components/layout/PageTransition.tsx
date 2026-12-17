@@ -8,10 +8,13 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 8, scale: 0.995 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8, scale: 0.985 }}
-      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+      initial={shouldReduceMotion ? false : { opacity: 0.72, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : { duration: 0.48, ease: [0.16, 1, 0.3, 1] }
+      }
       className="h-full w-full"
     >
       {children}

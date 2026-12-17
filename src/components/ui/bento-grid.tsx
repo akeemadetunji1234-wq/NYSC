@@ -35,8 +35,8 @@ export const BentoGridItem = ({
 }) => {
   return (
     <motion.div
-      whileHover={{ y: -4, boxShadow: "0 12px 40px rgba(0,138,75,0.08)" }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      whileHover={{ y: -6 }}
+      transition={{ type: "spring", stiffness: 320, damping: 22 }}
       className={cn(
         "rounded-2xl group/bento hover:shadow-lg transition duration-200 bg-white border border-gray-100 p-6 flex flex-col space-y-4 cursor-default",
         className

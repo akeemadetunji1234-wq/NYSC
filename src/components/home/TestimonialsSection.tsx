@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export function TestimonialsSection() {
   return (
-    <section id="testimonials" className="bg-gray-50 px-5 py-20 md:px-8">
+    <section id="testimonials" className="na-rise bg-gray-50 px-5 py-20 md:px-8">
       <div className="mx-auto max-w-3xl text-center">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
           EARLY DAYS
@@ -19,7 +19,7 @@ export function TestimonialsSection() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/explore"
-            className="rounded-xl bg-[#008A4B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#006e3c]"
+            className="na-cta rounded-xl bg-[#008A4B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#006e3c]"
           >
             Browse live lodges
           </Link>

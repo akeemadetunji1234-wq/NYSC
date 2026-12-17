@@ -330,8 +330,8 @@ export default function SignUp() {
     <AuthTheme>
       <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
       <motion.div 
-        initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
-        className="w-full max-w-xl bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-gray-100"
+        initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}
+        className="na-auth-card w-full max-w-xl bg-white p-8 md:p-10 rounded-2xl border border-gray-100"
       >
         
         {/* Header */}

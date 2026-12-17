@@ -103,7 +103,7 @@ export function ExploreClient() {
       </header>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 md:px-8">
-        <section className="rounded-3xl bg-[#008A4B] p-6 text-white shadow-lg md:p-8">
+        <section className="na-rise rounded-3xl bg-[#008A4B] p-6 text-white shadow-lg md:p-8">
           <p className="text-xs font-bold uppercase tracking-wider text-emerald-100">Browse without signing in</p>
           <h1 className="mt-2 text-3xl font-black md:text-4xl">Find lodges near your PPA</h1>
           <p className="mt-2 max-w-2xl text-sm text-emerald-50">
@@ -212,7 +212,7 @@ export function ExploreClient() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="na-stagger grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((listing) => (
               <ListingCard key={listing.id} listing={listing} />
             ))}

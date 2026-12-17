@@ -44,15 +44,15 @@ export function ListingCard({
   return (
     <Link
       href={link}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md"
+      className="group na-card flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-emerald-200 hover:shadow-[0_18px_40px_rgba(15,72,42,0.12)]"
     >
-      <div className="relative h-44 shrink-0 bg-slate-100">
+      <div className="na-card-media relative h-44 shrink-0 bg-slate-100">
         {listing.images[0] ? (
           <Image
             src={listing.images[0]}
             alt={listing.title}
             fill
-            className="object-cover transition duration-300 group-hover:scale-[1.02]"
+            className="object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         ) : (

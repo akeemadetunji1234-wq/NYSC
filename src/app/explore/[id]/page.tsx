@@ -36,10 +36,10 @@ export default async function PublicListingPage({ params }: { params: Promise<{ 
       </header>
 
       <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 md:px-8">
-        <div className="overflow-hidden rounded-3xl bg-white shadow-sm">
-          <div className="relative h-72 bg-slate-100 md:h-96">
+        <div className="na-rise overflow-hidden rounded-3xl bg-white shadow-sm">
+          <div className="na-card-media group relative h-72 bg-slate-100 md:h-96">
             {property.images[0] ? (
-              <Image src={property.images[0]} alt={property.title} fill className="object-cover" />
+              <Image src={property.images[0]} alt={property.title} fill className="object-cover transition duration-700 group-hover:scale-[1.04]" />
             ) : (
               <div className="flex h-full items-center justify-center text-slate-400">
                 <Home className="h-16 w-16" />
@@ -81,13 +81,13 @@ export default async function PublicListingPage({ params }: { params: Promise<{ 
           </div>
         </div>
 
-        <div className="rounded-3xl border border-emerald-100 bg-white p-6">
+        <div className="na-rise na-d2 rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold">Want to view this lodge?</h2>
           <p className="mt-1 text-sm text-slate-500">
             Sign in as a corps member to chat with the agent, estimate commute to your PPA, and request a viewing. We never collect rent through the app.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href={`/signin?callbackUrl=${encodeURIComponent(`/member/listing/${property.id}`)}`} className="rounded-xl bg-[#008A4B] px-5 py-2.5 text-sm font-bold text-white">
+            <Link href={`/signin?callbackUrl=${encodeURIComponent(`/member/listing/${property.id}`)}`} className="na-cta rounded-xl bg-[#008A4B] px-5 py-2.5 text-sm font-bold text-white">
               Sign in to contact agent
             </Link>
             <Link href="/signup" className="rounded-xl border border-emerald-200 px-5 py-2.5 text-sm font-bold text-[#008A4B]">

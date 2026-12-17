@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
 import {
   MapPin,
@@ -216,7 +216,7 @@ export default function App({
             </Link>
             <Link
               href="/signup"
-              className="text-sm font-bold text-white bg-[#008A4B] hover:bg-[#006e3c] transition-colors px-5 py-2.5 rounded-xl shadow-sm"
+              className="na-cta text-sm font-bold text-white bg-[#008A4B] hover:bg-[#006e3c] px-5 py-2.5 rounded-xl shadow-sm"
             >
               Get Started Free
             </Link>
@@ -233,8 +233,16 @@ export default function App({
           </button>
         </div>
 
+        <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="md:hidden na-glass border-t border-border px-5 py-5 space-y-4 shadow-lg animate-in slide-in-from-top-4 duration-200">
+          <motion.div
+            key="mobile-nav"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden na-glass border-t border-border px-5 py-5 space-y-4 shadow-lg"
+          >
             <Link href="/explore" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-medium text-muted-foreground py-3">
               Browse Homes
             </Link>
@@ -255,74 +263,55 @@ export default function App({
                 Get Started Free
               </Link>
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </nav>
 
       <section className="relative min-h-screen flex flex-col bg-[#0d1f15] overflow-hidden">
-        <div className="absolute inset-0 z-0 bg-[url('/campstay-hero.png')] bg-cover bg-center bg-no-repeat" aria-hidden="true" />
+        <div className="na-hero-media absolute inset-0 z-0 bg-[url('/campstay-hero.png')] bg-cover bg-center bg-no-repeat" aria-hidden="true" />
+        <div className="na-orb na-orb-a" aria-hidden="true" />
+        <div className="na-orb na-orb-b" aria-hidden="true" />
         <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0d1f15]/95 via-[#0d1f15]/60 to-transparent" />
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0d1f15] via-transparent to-transparent" />
 
         <div className="relative z-20 flex-1 flex items-center pt-24 pb-16 px-5 md:px-8">
           <div className="max-w-7xl mx-auto w-full">
             <div className="max-w-2xl">
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="inline-flex items-center gap-2 bg-[#008A4B]/20 border border-[#008A4B]/40 text-[#4ade80] text-xs font-bold px-4 py-2 rounded-full mb-8 backdrop-blur-sm"
-              >
+              <div className="na-rise inline-flex items-center gap-2 bg-[#008A4B]/20 border border-[#008A4B]/40 text-[#4ade80] text-xs font-bold px-4 py-2 rounded-full mb-8 backdrop-blur-sm">
                 <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
                 {stats.listings > 0
                   ? `LIVE LISTINGS IN ${stats.states || 1} STATE${stats.states === 1 ? "" : "S"}`
                   : "NOW ONBOARDING AGENTS AND CORPS MEMBERS"}
-              </motion.div>
+              </div>
 
-              <motion.h1
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-6 tracking-tight"
-              >
+              <h1 className="na-rise na-d1 text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.05] mb-6 tracking-tight">
                 A safer home
                 <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4ade80] to-[#22c55e]">
                   for your service year.
                 </span>
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="text-gray-300 text-lg md:text-xl leading-relaxed mb-6 max-w-xl font-medium"
-              >
+              <p className="na-rise na-d2 text-gray-300 text-lg md:text-xl leading-relaxed mb-6 max-w-xl font-medium">
                 Browse verified lodges near your PPA. Chat and request viewings when you are ready — we never hold rent
                 on this platform.
-              </motion.p>
+              </p>
 
-              <p className="mb-8 text-xs font-medium text-emerald-200/90">
+              <p className="na-rise na-d3 mb-8 text-xs font-medium text-emerald-200/90">
                 No rent held · Verified agents · Report in-app · Pay the agent directly
               </p>
 
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                className="flex flex-col sm:flex-row gap-4"
-              >
+              <div className="na-rise na-d4 flex flex-col sm:flex-row gap-4">
                 <Link href="/explore">
                   <PremiumButton variant="light" className="w-full sm:w-auto text-base h-[60px] rounded-2xl">
                     Find lodges near my PPA <ArrowRight className="w-5 h-5 ml-2" />
                   </PremiumButton>
                 </Link>
-                <Link href="/signup?role=agent">
-                  <span className="inline-flex h-[60px] w-full sm:w-auto items-center justify-center rounded-2xl border-2 border-white/40 px-8 text-base font-bold text-white transition hover:bg-white/10">
-                    I'm an agent
-                  </span>
+                <Link href="/signup?role=agent" className="na-cta inline-flex h-[60px] w-full sm:w-auto items-center justify-center rounded-2xl border-2 border-white/40 px-8 text-base font-bold text-white hover:bg-white/10">
+                  I'm an agent
                 </Link>
-              </motion.div>
+              </div>
 
               <div className="flex items-center gap-6 mt-10">
                 <div className="text-gray-300 text-sm">
@@ -373,14 +362,14 @@ export default function App({
             </div>
             <Link
               href="/explore"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#008A4B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#006e3c] shrink-0"
+              className="na-cta inline-flex items-center gap-2 rounded-xl bg-[#008A4B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#006e3c] shrink-0"
             >
               Open explore <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           {hasLive ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="na-stagger grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {liveListings.slice(0, 4).map((listing) => (
                 <ListingCard key={listing.id} listing={listing} />
               ))}
@@ -408,7 +397,7 @@ export default function App({
       {(stats.states > 0 || stats.members > 0 || stats.listings > 0 || stats.verifiedAgents > 0) && (
         <section id="stats" className="bg-card py-16 border-b border-border">
           <div className="max-w-6xl mx-auto px-5 md:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
+            <div className="na-stagger grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
               <StatCard end={stats.states} label="States with live homes" />
               <StatCard end={stats.members} label="Corps members signed up" />
               <StatCard end={stats.listings} label="Published listings" />
@@ -431,11 +420,11 @@ export default function App({
               Three pain points we designed around — no inflated claims, just the realities corps members face.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="na-stagger grid grid-cols-1 md:grid-cols-3 gap-4">
             {problems.map((p, i) => (
               <div
                 key={i}
-                className="flex flex-col gap-3 bg-white/5 hover:bg-white/8 border border-white/10 rounded-2xl p-5 transition-all"
+                className="flex flex-col gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20"
               >
                 <div className="text-2xl">{p.icon}</div>
                 <p className="text-gray-300 text-sm md:text-base font-medium leading-snug">{p.text}</p>
@@ -459,7 +448,7 @@ export default function App({
               Browse as a guest. Create an account only when you want to chat or request a viewing.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <div className="na-stagger grid grid-cols-1 md:grid-cols-3 gap-8 relative">
             <div className="hidden md:block absolute top-10 left-1/3 right-1/3 h-px bg-gradient-to-r from-[#008A4B] to-[#008A4B] border-t-2 border-dashed border-emerald-200 -translate-y-0.5" />
             {[
               {
@@ -515,7 +504,7 @@ export default function App({
               Focused differentiators — PPA distance, verification, power cues, chat, and reporting. No rent escrow.
             </p>
           </div>
-          <BentoGrid className="max-w-6xl mx-auto">
+          <BentoGrid className="na-stagger max-w-6xl mx-auto">
             {features.map(({ icon: Icon, title, desc, color, badge }, i) => (
               <BentoGridItem
                 key={title}
@@ -560,7 +549,7 @@ export default function App({
             <div className="flex-shrink-0 w-full md:w-auto">
               <Link
                 href="/signup?role=agent"
-                className="flex items-center justify-center gap-2 bg-[#008A4B] hover:bg-[#00a85a] text-white font-black px-10 py-5 rounded-2xl text-base transition-all hover:-translate-y-0.5 shadow-xl shadow-emerald-900/40 whitespace-nowrap"
+                className="na-cta flex items-center justify-center gap-2 bg-[#008A4B] hover:bg-[#00a85a] text-white font-black px-10 py-5 rounded-2xl text-base shadow-xl shadow-emerald-900/40 whitespace-nowrap"
               >
                 Join as an agent <ArrowRight className="w-5 h-5" />
               </Link>
@@ -583,13 +572,13 @@ export default function App({
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/explore"
-              className="flex items-center justify-center gap-2 bg-white text-[#008A4B] font-black px-10 py-4 rounded-2xl text-base hover:bg-emerald-50 transition-all hover:-translate-y-0.5 shadow-xl"
+              className="na-cta flex items-center justify-center gap-2 bg-white text-[#008A4B] font-black px-10 py-4 rounded-2xl text-base hover:bg-emerald-50 shadow-xl"
             >
               Find lodges near my PPA <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
               href="/signin"
-              className="flex items-center justify-center gap-2 bg-transparent border-2 border-white/40 text-white font-bold px-10 py-4 rounded-2xl text-base hover:bg-white/10 transition-all hover:-translate-y-0.5"
+              className="na-cta flex items-center justify-center gap-2 bg-transparent border-2 border-white/40 text-white font-bold px-10 py-4 rounded-2xl text-base hover:bg-white/10"
             >
               Sign In
             </Link>
